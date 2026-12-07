@@ -1,0 +1,13 @@
+# Секреты и локальное состояние
+service.json
+opencode.db
+
+# IDE и кэш
+.idea/
+__pycache__/
+*.pyc
+node_modules/
+
+# Бэкапы
+*.bak
+_shelved/

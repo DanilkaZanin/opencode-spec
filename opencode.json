@@ -1,0 +1,123 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "mylab": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "My Lab",
+      "options": {
+        "baseURL": "http://<LLM_HOST>:4000/v1",
+        "apiKey": "<LLM_API_KEY>"
+      },
+      "models": {
+        "qwen3-8-27b-nvfp4": {
+          "name": "Qwen3 27B",
+          "limit": {
+            "context": 128000,
+            "output": 32000
+          }
+        }
+      }
+    }
+  },
+  "model": "mylab/qwen3-8-27b-nvfp4",
+  "experimental": {
+    "subagent_depth": 3
+  },
+  "instructions": [
+    "C:/Users/dzanin/.config/opencode/rules/*.md"
+  ],
+  "mcp": {
+    "servers": {
+      "atlassian": {
+        "type": "remote",
+        "url": "http://127.0.0.1:9000/mcp",
+        "oauth": false,
+        "codemode": false,
+        "timeout": {
+          "startup": 30000,
+          "execution": 60000
+        }
+      },
+      "mcp-fts-gw": {
+        "type": "remote",
+        "url": "https://<MCP_GW_HOST>/mcp",
+        "oauth": {
+          "client_id": "mcp-gateway",
+          "scope": "mcp.tools offline_access"
+        },
+        "headers": {
+          "X-GitVerse-Token": "{file:~/.secrets/gitverse-pat}"
+        },
+        "codemode": false,
+        "timeout": {
+          "startup": 30000,
+          "execution": 60000
+        }
+      },
+      "omnisql": {
+        "type": "local",
+        "command": [
+          "cmd",
+          "/c",
+          "npx",
+          "-y",
+          "omnisql-mcp@3.0.1"
+        ],
+        "environment": {
+          "OMNISQL_WORKSPACE": "C:\\Users\\dzanin\\AppData\\Roaming\\DBeaverData\\workspace6",
+          "OMNISQL_READ_ONLY": "true",
+          "OMNISQL_UPDATE_NOTIFIER": "false",
+          "OMNISQL_ALLOWED_CONNECTIONS": "analytical_work_local,custom_control_cases_local,analytical_work_dev,custom_control_cases_dev,code_quality_service_dev,control_objects_dev,customs_monitoring_dev,analytical_work_uat,customs_control_cases_uat,customs_monitoring_uat",
+          "OMNISQL_DISABLED_TOOLS": "write_query,create_table,alter_table,drop_table,begin_transaction,execute_in_transaction,commit_transaction,rollback_transaction"
+        },
+        "codemode": false,
+        "timeout": {
+          "startup": 60000,
+          "execution": 60000
+        }
+      }
+    }
+  },
+  "agent": {
+    "build": {
+      "permission": {
+        "atlassian_*": "deny",
+        "mcp-fts-gw_*": "deny"
+      }
+    },
+    "plan": {
+      "permission": {
+        "atlassian_*": "deny",
+        "mcp-fts-gw_*": "deny"
+      }
+    }
+  },
+  "permission": {
+    "read": {
+      "*": "allow",
+      ".opencode/README.md": "deny"
+    },
+    "bash": {
+      "*": "allow",
+      "rm*": "ask",
+      "rmdir*": "ask",
+      "mvn*": "allow",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git add*": "allow",
+      "git commit*": "deny",
+      "git push*": "deny",
+      "git checkout*": "deny",
+      "git switch*": "deny",
+      "git branch*": "deny",
+      "git branch --show-current": "allow",
+      "git rebase*": "deny",
+      "git merge*": "deny",
+      "git reset*": "deny",
+      "git stash*": "deny",
+      "git cherry-pick*": "deny",
+      "mvn*liquibase*": "deny"
+    }
+  }
+}

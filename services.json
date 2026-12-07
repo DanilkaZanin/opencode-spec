@@ -1,0 +1,86 @@
+{
+  "_описание": "Реестр сервисов стенда dev для субагента api-scout и скрипта scripts/api-contract.py. Ключ — имя сервиса; description — чем сервис занимается (по-русски, как называют в постановках); aliases — другие имена (ключи services.<имя>.url в application-local.yml проектов, имя репозитория); swagger — страница Swagger UI для людей; openapi — адрес спецификации JSON (OpenAPI 3 или Swagger 2.0) или список адресов (группы springdoc), null — не найдена; repo — локальный репозиторий в C:/Users/dzanin/IdeaProjects или C:/Users/dzanin/IneaProjectsNew, null — нет.",
+  "control-object-service": {
+    "description": "Объекты контроля (ОК), элементы и субъекты контроля, назначения, ДТК-объекты; «<PROJECT_NAME> API» (Go)",
+    "aliases": ["control-objects-service", "control-objects", "dtk", "<project_name>"],
+    "url": "http://<DEV_HOST_1>:31106",
+    "swagger": "http://<DEV_HOST_1>:31106/swagger/index.html",
+    "openapi": "http://<DEV_HOST_1>:31106/api/v1/swagger",
+    "repo": null
+  },
+  "workplace-service": {
+    "description": "Рабочий стол (Go)",
+    "aliases": ["workplace", "рабочий стол"],
+    "url": "http://<DEV_HOST_2>:30197",
+    "swagger": "http://<DEV_HOST_2>:30197/swagger/index.html",
+    "openapi": "http://<DEV_HOST_2>:30197/api/v1/swagger",
+    "repo": null
+  },
+  "customs-control-case-service": {
+    "description": "Дела таможенного контроля (ДТК, КДТ), их объекты контроля, события, запросы",
+    "aliases": ["customs-control-cases", "customs-control-case", "дтк"],
+    "url": "http://<DEV_HOST_1>:30192",
+    "swagger": "http://<DEV_HOST_1>:30192/swagger-ui/index.html",
+    "openapi": "http://<DEV_HOST_1>:30192/v3/api-docs",
+    "repo": "customs-control-cases"
+  },
+  "analytical-work-service": {
+    "description": "Аналитическая работа: запросы, аналитические работы, исполнители, согласования, профили риска",
+    "aliases": ["analytical-work", "аналитическая работа"],
+    "url": "http://<DEV_HOST_1>:30191",
+    "swagger": "http://<DEV_HOST_1>:30191/swagger-ui/index.html",
+    "openapi": "http://<DEV_HOST_1>:30191/v3/api-docs",
+    "repo": "analytical-work"
+  },
+  "customs-monitoring-service": {
+    "description": "Таможенный мониторинг: работы и запросы мониторинга, участники, документы, согласования",
+    "aliases": ["customs-monitoring", "таможенный мониторинг"],
+    "url": "http://<DEV_HOST_1>:30194",
+    "swagger": "http://<DEV_HOST_1>:30194/swagger-ui/index.html",
+    "openapi": "http://<DEV_HOST_1>:30194/v3/api-docs",
+    "repo": "customs-monitoring"
+  },
+  "document-generation-service": {
+    "description": "Генерация документов PDF/XML по шаблонам",
+    "aliases": ["document-generation"],
+    "url": "http://<DEV_HOST_1>:30090",
+    "swagger": "http://<DEV_HOST_1>:30090/swagger-ui/index.html",
+    "openapi": "http://<DEV_HOST_1>:30090/v3/api-docs",
+    "repo": "document-generation-service"
+  },
+  "xml-sign-service": {
+    "description": "Подписание XML (техническая подпись)",
+    "aliases": ["xml-sign"],
+    "url": "http://<DEV_HOST_1>:30095",
+    "swagger": null,
+    "openapi": "http://<DEV_HOST_1>:30095/v3/api-docs",
+    "repo": "xml-sign-service"
+  },
+  "sud": {
+    "description": "СУД (судебные дела)",
+    "aliases": ["sud-service"],
+    "url": "http://<DEV_HOST_3>:30199",
+    "swagger": null,
+    "openapi": "http://<DEV_HOST_3>:30199/v3/api-docs",
+    "repo": null
+  },
+  "filestorage": {
+    "description": "Файловое хранилище",
+    "aliases": ["fs", "file-storage"],
+    "url": "https://<FS_HOST>/fts/backend/fs",
+    "swagger": null,
+    "openapi": "https://<FS_HOST>/fts/backend/fs/v3/api-docs",
+    "repo": null
+  },
+  "nsi": {
+    "description": "НСИ, справочники (поиск)",
+    "aliases": ["nsi-search", "fts-nsi-search-app", "нси"],
+    "url": "https://<NSI_SEARCH_HOST>/search",
+    "swagger": "https://<NSI_SEARCH_HOST>/search/v1/swagger-ui/index.html",
+    "openapi": [
+      "https://<NSI_SEARCH_HOST>/search/v1/api-docs/public",
+      "https://<NSI_SEARCH_HOST>/search/v1/api-docs/secured"
+    ],
+    "repo": null
+  }
+}

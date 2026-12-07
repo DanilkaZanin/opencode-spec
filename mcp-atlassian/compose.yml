@@ -1,0 +1,24 @@
+# MCP-сервер Jira/Confluence для opencode (чтение и добавление комментариев в Jira).
+# Токены берутся из переменных окружения пользователя, в файл не записываются.
+# Запуск: docker compose -f %USERPROFILE%\.config\opencode\mcp-atlassian\compose.yml up -d
+services:
+  mcp-atlassian:
+    image: ghcr.io/sooperset/mcp-atlassian:0.24.6
+    container_name: mcp-atlassian
+    restart: unless-stopped
+    command: ["--transport", "streamable-http", "--host", "0.0.0.0", "--port", "8000", "--path", "/mcp"]
+    ports:
+      - "127.0.0.1:9000:8000"
+    environment:
+      JIRA_URL: https://<JIRA_HOST>
+      JIRA_PERSONAL_TOKEN: ${JIRA_PERSONAL_TOKEN:?JIRA_PERSONAL_TOKEN не задан}
+      CONFLUENCE_URL: https://<CONFLUENCE_HOST>
+      CONFLUENCE_PERSONAL_TOKEN: ${CONFLUENCE_PERSONAL_TOKEN:?CONFLUENCE_PERSONAL_TOKEN не задан}
+      # Запись выключена белым списком ENABLED_TOOLS: из пишущих инструментов доступен только jira_add_comment.
+      # Список проверяется и при выводе инструментов, и при вызове по имени.
+      READ_ONLY_MODE: "false"
+      ENABLED_TOOLS: jira_get_issue,jira_search,jira_get_project_issues,jira_get_issue_images,jira_download_attachments,jira_get_link_types,jira_add_comment,confluence_get_page,confluence_get_page_children,confluence_get_space_page_tree,confluence_get_page_history,confluence_get_page_diff,confluence_get_page_images,confluence_get_page_restrictions,confluence_search,confluence_get_comments,confluence_get_inline_comments,confluence_get_attachments,confluence_download_attachment,confluence_download_content_attachments
+      # Запросы без заголовка Authorization обслуживаются токенами выше.
+      # Безопасно только потому, что порт открыт лишь на 127.0.0.1.
+      ALLOW_GLOBAL_CRED_FALLBACK: "true"
+      TOOLSETS: jira_issues,jira_comments,jira_attachments,jira_links,confluence_pages,confluence_comments,confluence_attachments
